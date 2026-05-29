@@ -1,14 +1,27 @@
-from flask import Flask, request, jsonify
+import os
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 
-app = Flask(__name__)
-# Le cross-origin (CORS) est configuré pour laisser ton futur frontend communiquer sans blocage
+app = Flask(__name__, static_folder='../frontend/dist', static_url_path='/')
 CORS(app)
+
+
 
 # Amélioration fondamentale : Définition de la personnalité d'Opi IA
 OPI_SYSTEM_PROMPT = """Tu es Opi IA, un coach carrière virtuel ultra-bienveillant et dynamique.
 Tu accompagnes les étudiants et jeunes diplômés pour décrocher des stages et emplois au niveau national et international.
 Style : Amical, motivant, tu tutoies l'utilisateur et utilises quelques émojis. Tu fais des réponses courtes et percutantes."""
+
+@app.route('/')
+def serve():
+    # Envoie le fichier index.html généré par React
+    return send_from_directory(app.static_folder, 'index.html')
+
+@app.route('/<path:path>')
+def static_proxy(path):
+    # Envoie les fichiers JS/CSS statiques de React
+    return send_from_directory(app.static_folder, path)
+
 
 @app.route('/api/chat', methods=['POST'])
 def chat():
