@@ -1,0 +1,11 @@
+const fs = require('fs');
+const p = 'c:\\Users\\PC\\OneDrive\\Desktop\\OppoMatch_opiIA\\frontend\\src\\App.jsx';
+const s = fs.readFileSync(p,'utf8');
+const idx = 62856;
+const start = Math.max(0, idx-40);
+const end = Math.min(s.length, idx+40);
+console.log('linecol', s.slice(0,idx).split('\n').length, idx - s.lastIndexOf('\n', idx-1));
+console.log('---context---');
+console.log(s.slice(start,end));
+console.log('---repr---');
+console.log(JSON.stringify(s.slice(start,end)));

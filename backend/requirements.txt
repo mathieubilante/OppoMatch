@@ -1,5 +1,6 @@
 Flask>=2.0.0
 Flask-Cors>=3.0.10
 flask
+requests>=2.0.0
 cryptography
 gunicorn
